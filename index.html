@@ -791,7 +791,7 @@ const occurs=(f,k)=>{const r=f.rep||'week',w=wdOf(k);if(r==='day')return true;if
 const repTxt=(r,k,wd)=>{const [m,d]=dParts(k),W=['일','월','화','수','목','금','토'][wd==null?wdOf(k):wd];return r==='day'?'매일':r==='wkday'?'평일(월–금)':r==='biweek'?'격주 '+W+'요일':r==='month'?'매월 '+d+'일':r==='year'?'매년 '+m+'월 '+d+'일':'매주 '+W+'요일';};
 const repOf=f=>repTxt(f.rep||'week',f.anchor||cur,f.wd);
 const fixedToday=()=>S.fixed.filter(f=>occurs(f,cur));
-const refs=()=>cur<today?[]:[].concat(...Object.keys(S.days).filter(k=>k!==cur).map(k=>S.days[k])).filter(t=>t.cls&&t.due&&!t.done&&(t.given||'')<=cur&&cur<=t.due);
+const refs=()=>[].concat(...Object.keys(S.days).filter(k=>k!==cur).map(k=>S.days[k])).filter(t=>t.cls&&t.due&&!t.done&&(t.given||'')<=cur&&cur<=t.due);
 function adopt(id){const x=refs().find(t=>t.id===id);if(!x)return;Object.keys(S.days).forEach(k=>{if(k!==cur&&S.days[k].includes(x)){S.days[k]=S.days[k].filter(t=>t!==x);S.days[k].filter(t=>t.rank).sort((a,b)=>a.rank-b.rank).forEach((t,i)=>t.rank=i+1);}});x.rank=0;x.start=null;day().push(x);return x;}
 const find=id=>day().find(t=>t.id===id)||S.fixed.find(f=>f.id===id)||adopt(id);
 const isFixed=t=>t&&t.wd!==undefined;
