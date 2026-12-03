@@ -1099,7 +1099,7 @@ document.addEventListener('dblclick',e=>{
 $('dumpForm').addEventListener('submit',e=>{e.preventDefault();const v=$('dumpIn').value.trim();if(!v)return;const t=T(v);day().unshift(t);$('dumpIn').value='';render();flash(t.id);$('dumpIn').focus();});
 /* click the empty part of the brain dump list to write right there */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#dumpList')&&e.target.id!=='dumpBox')return;if(e.target.closest('.row,button,input,select,a'))return;if(hadSel||sel||adding)return;dumpAdd=true;renderLists();const i=$('dumpIn2');if(i)i.focus();});
-document.addEventListener('keydown',e=>{const el=e.target;if(!el||el.id!=='dumpIn2')return;if(e.key==='Escape'){el.value='';dumpAdd=false;renderLists();}else if(e.key==='Enter'){e.preventDefault();const v=el.value.trim();if(!v)return;el.value='';const t=T(v);day().push(t);render();flash(t.id);const i=$('dumpIn2');if(i)i.focus();}});
+document.addEventListener('keydown',e=>{const el=e.target;if(!el||el.id!=='dumpIn2')return;if(e.isComposing||e.keyCode===229)return;if(e.key==='Escape'){el.value='';dumpAdd=false;renderLists();}else if(e.key==='Enter'){e.preventDefault();const v=el.value.trim();if(!v)return;el.value='';const t=T(v);day().push(t);render();flash(t.id);const i=$('dumpIn2');if(i)i.focus();}});
 /* typing then clicking elsewhere saves it, same as Enter */
 let pdown=false;['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{pdown=false;},true));
 let hadSel=false;document.addEventListener('pointerdown',e=>{pdown=true;hadSel=!!(sel||adding||picking);if(adding){const i=document.querySelector('.addin input');if(i&&i.value.trim()&&!e.target.closest('.addin')&&i.form)i.form.requestSubmit();}},true);
