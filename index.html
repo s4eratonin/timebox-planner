@@ -1082,7 +1082,7 @@ function renderWeek(){
 }
 function renderPlan(){$('grid').classList.remove('wklist');
   gsave.clear();
-  {const wb=document.querySelector('.wkv');if(wb){wb.classList.toggle('on',weekView);wb.setAttribute('aria-pressed',weekView);wb.textContent=weekView?'하루 보기':'주간 보기';}}
+  {const wb=document.querySelector('.wkv');if(wb){wb.classList.toggle('on',weekView);wb.setAttribute('aria-pressed',weekView);wb.title=weekView?'다시 누르면 하루씩 보기':'한 주를 한눈에 보기';}}
   $('body').classList.toggle('wkmode',weekView);
   $('laneHead').classList.toggle('wk',weekView);
   if(weekView){renderWeek();return;}
