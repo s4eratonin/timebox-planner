@@ -1045,7 +1045,8 @@ function tick(){const d=new Date(),c=$('clock');{const r=$('adRem');if(r){const 
   const now=hnow(),els=[...document.querySelectorAll('.rem')];let next=null;
   els.forEach(el=>{const s=+el.dataset.s;if(s>now&&(next===null||s<next))next=s;});
   const left=h=>{const m=Math.max(1,Math.ceil(h*60));return (m>=60?Math.floor(m/60)+'시간 ':'')+(m%60?m%60+'분':'').trim()||'';};
-  els.forEach(el=>{const s=+el.dataset.s,e=+el.dataset.e;el.className='rem'+(now>=s&&now<e?' on':'');const h=now>=s&&now<e?'<i></i><b>'+left(e-now).trim()+'</b> 남음':(s===next?'<b>'+left(s-now).trim()+'</b> 뒤 시작':'');if(el._h!==h){el._h=h;el.innerHTML=h;}const bk=el.closest('.blk');if(bk)bk.classList.toggle('now',now>=s&&now<e);});}
+  els.forEach(el=>{const s=+el.dataset.s,e=+el.dataset.e;el.className='rem'+(now>=s&&now<e?' on':'');const h=now>=s&&now<e?'<i></i><b>'+left(e-now).trim()+'</b> 남음':(s===next?'<b>'+left(s-now).trim()+'</b> 뒤 시작':'');if(el._h!==h){el._h=h;el.innerHTML=h;}const bk=el.closest('.blk');if(bk)bk.classList.toggle('now',now>=s&&now<e);});fitBlks();}
+function fitBlks(){document.querySelectorAll('#grid .blk:not(.wk)').forEach(b=>{const q=['.bm','.rem','.bgrip','.plc'].map(k=>b.querySelector(k)),bt=b.querySelector('.bt'),ok=()=>b.scrollHeight<=b.clientHeight+1;q.forEach(e=>{if(e)e.style.display='';});if(bt&&bt.dataset.tl){bt.style.setProperty('--tl',bt.dataset.tl);delete bt.dataset.tl;}for(const e of q){if(ok())break;if(e)e.style.display='none';}if(!ok()&&bt){bt.dataset.tl=getComputedStyle(bt).getPropertyValue('--tl')||'1';bt.style.setProperty('--tl','1');}});}
 function isPast(t){if(cur<today)return true;if(cur>today)return false;return t.start+t.dur<=hnow();}
 let weekView=false;
 const weekStart=()=>shift(cur,-((new Date(cur+'T12:00:00').getDay()+6)%7));
