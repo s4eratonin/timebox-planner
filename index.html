@@ -723,6 +723,24 @@ body.dragging .ad.insB,body.dragging .ad.insB:hover{box-shadow:inset 3px 0 0 var
 .wd{text-align:center;box-sizing:border-box;font-size:12.5px;color:var(--sub)}
 .wd.on{color:var(--ink);font-weight:700}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+@media (min-width:861px) and (max-width:1279px){
+.head{flex-wrap:nowrap;column-gap:10px}
+.head .week,.head .hend{flex:none}
+.head .week button{min-width:0;padding-left:7px;padding-right:7px}
+.head .week button.nav{min-width:24px;padding-left:0;padding-right:0}
+.head .hend{margin-left:auto}
+}
+@media (min-width:861px) and (max-width:1110px){.head .clock{display:none}}
+@media (min-width:861px) and (max-width:1010px){.head{column-gap:8px}.head h1 small{display:none}.head .week button{padding-left:5px;padding-right:5px}.head .hend,.head .hright{gap:6px}}
+@media (min-width:861px) and (max-width:1199px){.nowtxt{gap:9px}.nowtxt .nn{padding-left:9px}.nowtxt .nf em,.nowtxt .nn~span i{display:none}.nowtxt>.nn~span{flex:0 1 auto}.nowtxt>.nn~span:last-child{min-width:0}}
+@media (min-width:861px) and (max-width:1060px){.nowtxt .nn~span{display:none}}
+@media (min-width:861px) and (max-width:1010px){.nowtxt .nn{display:none}}
+@media (min-width:861px) and (max-width:1199px){.bdues .bdue>i{display:none}}
+@media (min-width:861px) and (max-width:1010px){.bdues .bdue>b{display:none}.bdues .bdue{gap:5px}.blk.fixed .grip{display:none}.blk .left{letter-spacing:-.04em}}
+@media (min-width:861px) and (max-width:1279px){.head .hend{flex:0 1 auto;min-width:0}.head .hend .saved{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:861px) and (max-width:1180px){.head .exp-btn{display:none}}
+@media (min-width:861px) and (max-width:885px){.head .week button{padding-left:4px;padding-right:4px}}
+@media (min-width:861px) and (max-width:940px){.saved .sy{display:none}}
 </style>
 </head>
 <body>
@@ -1391,7 +1409,7 @@ if(GH)(function(){
   const TK='tb-gh-token',AT='tb-gh-at';let tok=null;try{tok=localStorage.getItem(TK);}catch(e){}
   const api='https://api.github.com/repos/'+GH.o+'/'+GH.r+'/contents/'+GH.p,raw='https://raw.githubusercontent.com/'+GH.o+'/'+GH.r+'/'+GH.b+'/'+GH.p,repoApi='https://api.github.com/repos/'+GH.o+'/'+GH.r;
   let sha=null,last='',busy=false,dirty=false,timer=null,touched=false,remoteAt=0,ready=false;
-  const lab=t=>{const e=$('saved');if(e)e.textContent=t;};
+  const lab=t=>{const e=$('saved');if(e){e.innerHTML=t.replace('여기서 바꾼 내용은 ','').replace(/ · (공유됨|저장되지 않아요)$/,'<span class="sy">$&</span>');e.title=t;}};
   const hd=t=>Object.assign({Accept:'application/vnd.github+json'},t?{Authorization:'Bearer '+t}:{});
   const pack=()=>{let th=null;try{th=JSON.parse(localStorage.getItem('timebox-themes'));}catch(e){}return JSON.stringify({data:S,themes:th});};
   const b64=x=>{const u=new TextEncoder().encode(x);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b);};
